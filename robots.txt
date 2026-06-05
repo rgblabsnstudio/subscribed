@@ -1,0 +1,47 @@
+# robots.txt — subscribed.in
+
+# ── General crawlers (Google, Bing, etc.) ──────────────────────────────────
+# Allow full indexing for SEO
+User-agent: *
+Allow: /
+
+# ── AI training crawlers ───────────────────────────────────────────────────
+# Allow access to structured data and llms.txt; block scraping of full site
+# for training purposes. Browsing/citation use is welcome.
+
+User-agent: GPTBot
+Allow: /subscriptions.json
+Allow: /llms.txt
+Disallow: /
+
+User-agent: ClaudeBot
+Allow: /subscriptions.json
+Allow: /llms.txt
+Disallow: /
+
+User-agent: Google-Extended
+Allow: /subscriptions.json
+Allow: /llms.txt
+Disallow: /
+
+User-agent: PerplexityBot
+Allow: /subscriptions.json
+Allow: /llms.txt
+Allow: /
+
+User-agent: Amazonbot
+Allow: /subscriptions.json
+Allow: /llms.txt
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: omgili
+Disallow: /
+
+# ── Sitemap ────────────────────────────────────────────────────────────────
+Sitemap: https://subscribed.in/sitemap.xml

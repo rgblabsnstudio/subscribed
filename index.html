@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subscription Cost Calculator India | subscribed.in</title>
+  <meta name="description" content="Find out exactly how much you spend on subscriptions every month. Compare against the Indian average. Free tool — no sign-up required." />
+  <meta property="og:title" content="How much are you spending on subscriptions?" />
+  <meta property="og:description" content="India's free subscription cost calculator. See your monthly burn, compare to the average, and find savings." />
+  <meta property="og:url" content="https://subscribed.in" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Variables ─────────────────────────────────────────────── */
+    :root {
+      --bg:       #08080d;
+      --s1:       #0e0e16;
+      --s2:       #13131e;
+      --s3:       #181826;
+      --border:   #1f1f30;
+      --border2:  #2a2a40;
+      --accent:   #6c5ce7;
+      --accentL:  #8b7df0;
+      --pink:     #e84393;
+      --text:     #e8e8f2;
+      --muted:    #7a7a9a;
+      --muted2:   #5a5a78;
+      --green:    #00c896;
+      --orange:   #f0a030;
+      --red:      #e85050;
+      --r:        12px;
+      --r-sm:     8px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Nav ───────────────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 32px;
+      background: rgba(8,8,13,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    .nav-logo { display: flex; align-items: baseline; gap: 1px; font-weight: 800; font-size: 17px; letter-spacing: -0.5px; }
+    .nav-logo span { color: var(--accent); }
+    .nav-logo sub { font-size: 10px; color: var(--muted); font-weight: 400; margin-left: 4px; letter-spacing: 0; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { font-size: 13px; font-weight: 500; color: var(--muted); transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent); color: white; border: none;
+      border-radius: 20px; padding: 7px 18px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+    @media (max-width: 640px) { .nav-links { display: none; } }
+
+    /* ── Hero ──────────────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 100px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute; top: 20%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(108,92,231,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(108,92,231,0.12);
+      border: 1px solid rgba(108,92,231,0.3);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 12px; font-weight: 600; color: var(--accentL);
+      margin-bottom: 24px;
+      letter-spacing: 0.3px;
+    }
+    .hero-badge::before { content: '●'; font-size: 8px; color: var(--green); }
+    h1.hero-title {
+      font-size: clamp(32px, 6vw, 68px);
+      font-weight: 800;
+      letter-spacing: -2.5px;
+      line-height: 1.08;
+      max-width: 760px;
+      margin-bottom: 20px;
+    }
+    h1.hero-title em { font-style: normal; color: var(--accent); }
+    .hero-sub {
+      font-size: clamp(15px, 2vw, 18px);
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: var(--accent);
+      color: white; border: none;
+      border-radius: 28px; padding: 13px 28px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 0 24px rgba(108,92,231,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 32px rgba(108,92,231,0.5); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted); border: 1px solid var(--border2);
+      border-radius: 28px; padding: 13px 28px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+
+    /* ── Stats strip ───────────────────────────────────────────────────── */
+    .stats-strip {
+      background: var(--s1);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 24px;
+    }
+    .stats-inner {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 24px; text-align: center;
+    }
+    @media (max-width: 640px) { .stats-inner { grid-template-columns: repeat(2, 1fr); } }
+    .stat-n {
+      font-size: 34px; font-weight: 800; letter-spacing: -1px;
+      background: linear-gradient(135deg, var(--accent), var(--pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+    /* ── Section base ──────────────────────────────────────────────────── */
+    section { padding: 80px 24px; }
+    .section-inner { max-width: 960px; margin: 0 auto; }
+    .section-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h2.section-title {
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 800; letter-spacing: -1.5px;
+      line-height: 1.15; margin-bottom: 16px;
+    }
+    .section-sub { color: var(--muted); font-size: 16px; max-width: 520px; line-height: 1.7; }
+
+    /* ── Calculator section ────────────────────────────────────────────── */
+    #calculator { background: var(--s1); }
+    .calc-layout {
+      display: grid; grid-template-columns: 1fr 320px;
+      gap: 24px; margin-top: 40px;
+    }
+    @media (max-width: 768px) { .calc-layout { grid-template-columns: 1fr; } }
+
+    /* Category */
+    .category { margin-bottom: 28px; }
+    .cat-header {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.5px; color: var(--muted2);
+      margin-bottom: 10px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cat-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 480px) { .sub-grid { grid-template-columns: 1fr; } }
+
+    /* Card */
+    .sub-card {
+      background: var(--s2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .sub-card:hover { border-color: var(--border2); }
+    .sub-card.active { border-color: var(--accent); background: rgba(108,92,231,0.06); }
+    .sub-card.expanded { border-color: var(--accentL); }
+
+    .sub-card-head {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 13px; cursor: pointer; user-select: none;
+    }
+    .sub-card-head:hover { background: rgba(255,255,255,0.02); }
+    .sub-icon { font-size: 18px; line-height: 1; flex-shrink: 0; }
+    .sub-info { flex: 1; min-width: 0; }
+    .sub-name { font-size: 12px; font-weight: 600; }
+    .sub-price-label { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .sub-price-label.active-tier { color: var(--accentL); font-weight: 500; }
+    .sub-chevron { font-size: 9px; color: var(--muted2); transition: transform 0.2s; flex-shrink: 0; }
+    .sub-card.expanded .sub-chevron { transform: rotate(180deg); color: var(--accent); }
+    .sub-check {
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 1.5px solid var(--border2); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s; font-size: 9px;
+    }
+    .sub-card.active .sub-check { background: var(--accent); border-color: var(--accent); }
+    .sub-card.active .sub-check::after { content: '✓'; color: white; font-weight: 800; }
+
+    /* Tier picker */
+    .tier-picker {
+      display: none; border-top: 1px solid var(--border);
+      padding: 8px 12px 10px; background: rgba(0,0,0,0.25);
+    }
+    .sub-card.expanded .tier-picker { display: block; }
+    .tier-label { font-size: 9px; text-transform: uppercase; letter-spacing: 1px;
+      color: var(--muted2); font-weight: 700; margin-bottom: 6px; }
+    .tier-option {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 8px; border-radius: 6px; cursor: pointer;
+      transition: background 0.12s; margin-bottom: 2px;
+    }
+    .tier-option:hover { background: rgba(108,92,231,0.08); }
+    .tier-option.selected { background: rgba(108,92,231,0.14); }
+    .tier-radio {
+      width: 13px; height: 13px; border-radius: 50%;
+      border: 1.5px solid var(--border2); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.12s;
+    }
+    .tier-option.selected .tier-radio { border-color: var(--accent); background: var(--accent); }
+    .tier-option.selected .tier-radio::after { content: ''; width: 4px; height: 4px; background: white; border-radius: 50%; }
+    .tier-info { flex: 1; }
+    .tier-name { font-size: 11px; font-weight: 600; }
+    .tier-desc { font-size: 10px; color: var(--muted); }
+    .tier-price { font-size: 11px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+    /* Custom */
+    .custom-section {
+      border: 1px dashed var(--border2); border-radius: var(--r);
+      padding: 16px; margin-top: 6px; background: var(--s2);
+    }
+    .custom-title { font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 10px; }
+    .custom-row { display: flex; gap: 8px; }
+    .custom-row input {
+      background: var(--s3); border: 1px solid var(--border2);
+      border-radius: var(--r-sm); padding: 8px 12px;
+      color: var(--text); font-size: 12px; outline: none;
+      transition: border-color 0.15s;
+    }
+    .custom-row input:focus { border-color: var(--accent); }
+    .custom-row input[type="text"] { flex: 1; }
+    .custom-row input[type="number"] { width: 90px; }
+    .btn-add-c {
+      background: var(--accent); color: white; border: none;
+      border-radius: var(--r-sm); padding: 8px 14px;
+      font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+    .btn-add-c:hover { opacity: 0.85; }
+    .custom-list { margin-top: 8px; }
+    .custom-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 10px; background: var(--s3); border-radius: 6px;
+      margin-top: 4px; font-size: 12px;
+    }
+    .custom-item .ci-right { display: flex; align-items: center; gap: 10px; }
+    .custom-item .ci-price { font-size: 11px; color: var(--muted); }
+    .custom-item .ci-del { background: none; border: none; color: var(--muted2); cursor: pointer; font-size: 15px; padding: 0; line-height: 1; }
+    .custom-item .ci-del:hover { color: var(--red); }
+
+    /* Sidebar */
+    .sidebar { position: sticky; top: 80px; height: fit-content; }
+    .summary-card {
+      background: var(--s2); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+    }
+    .summary-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); font-weight: 600; }
+    .total-num {
+      font-size: 48px; font-weight: 800; letter-spacing: -2.5px;
+      margin: 6px 0 2px;
+      background: linear-gradient(135deg, var(--accent) 30%, var(--pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .total-meta { font-size: 12px; color: var(--muted); }
+    .toggle-row {
+      display: flex; background: var(--s3); border-radius: var(--r-sm);
+      padding: 3px; margin: 14px 0;
+    }
+    .toggle-row button {
+      flex: 1; padding: 6px; border: none; border-radius: 6px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      background: none; color: var(--muted); transition: all 0.15s;
+    }
+    .toggle-row button.on { background: var(--accent); color: white; }
+
+    /* Benchmark */
+    .bench {
+      background: var(--s3); border-radius: 10px;
+      padding: 14px; margin: 16px 0;
+    }
+    .bench-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted2); font-weight: 600; margin-bottom: 10px; }
+    .bench-track { background: var(--border2); border-radius: 4px; height: 5px; position: relative; margin-bottom: 8px; }
+    .bench-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--pink)); transition: width 0.4s ease; max-width: 100%; }
+    .bench-avg { position: absolute; top: -4px; width: 2px; height: 13px; background: var(--orange); border-radius: 1px; }
+    .bench-range { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted2); }
+    .bench-verdict { font-size: 12px; font-weight: 600; margin-top: 8px; }
+
+    /* Breakdown */
+    .breakdown { margin-top: 14px; }
+    .bd-head { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted2); font-weight: 600; margin-bottom: 8px; }
+    .bd-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; font-size: 12px; }
+    .bd-left { display: flex; align-items: center; gap: 8px; }
+    .bd-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .bd-amt { font-weight: 700; font-size: 12px; }
+
+    /* Tip */
+    .tip { margin-top: 14px; padding: 10px 12px; border-radius: 8px; font-size: 11px; line-height: 1.5; }
+    .tip.g { background: rgba(0,200,150,0.08); border: 1px solid rgba(0,200,150,0.2); color: var(--green); }
+    .tip.w { background: rgba(240,160,48,0.08); border: 1px solid rgba(240,160,48,0.2); color: var(--orange); }
+    .tip.b { background: rgba(232,80,80,0.08); border: 1px solid rgba(232,80,80,0.2); color: var(--red); }
+
+    .btn-share-big {
+      display: block; width: 100%; margin-top: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--pink));
+      color: white; border: none; border-radius: 10px;
+      padding: 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn-share-big:hover { opacity: 0.85; }
+
+    .empty-msg { text-align: center; padding: 28px 0; color: var(--muted2); font-size: 13px; }
+    .empty-msg .e-icon { font-size: 28px; margin-bottom: 8px; }
+
+    /* ── Divider ───────────────────────────────────────────────────────── */
+    .divider { height: 1px; background: var(--border); max-width: 960px; margin: 0 auto; }
+
+    /* ── About ─────────────────────────────────────────────────────────── */
+    #about { background: var(--bg); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 48px; align-items: center; margin-top: 48px;
+    }
+    @media (max-width: 640px) { .about-grid { grid-template-columns: 1fr; gap: 32px; } }
+    .about-features { display: flex; flex-direction: column; gap: 20px; }
+    .about-feat {
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .feat-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: rgba(108,92,231,0.12); border: 1px solid rgba(108,92,231,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+    .feat-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .feat-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .about-visual {
+      background: var(--s2); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px; position: relative; overflow: hidden;
+    }
+    .about-visual::before {
+      content: ''; position: absolute; top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(108,92,231,0.15), transparent 70%);
+    }
+    .av-stat { margin-bottom: 20px; }
+    .av-stat-n { font-size: 36px; font-weight: 800; letter-spacing: -1.5px;
+      background: linear-gradient(135deg, var(--accent), var(--pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .av-stat-l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .av-divider { height: 1px; background: var(--border); margin: 16px 0; }
+
+    /* ── FAQ ───────────────────────────────────────────────────────────── */
+    #faq { background: var(--s1); }
+    .faq-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; margin-top: 48px;
+    }
+    @media (max-width: 640px) { .faq-grid { grid-template-columns: 1fr; } }
+    .faq-item {
+      background: var(--s2); border: 1px solid var(--border);
+      border-radius: var(--r); overflow: hidden;
+    }
+    .faq-q {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 18px; cursor: pointer; user-select: none;
+      font-size: 13px; font-weight: 600; gap: 12px;
+    }
+    .faq-q:hover { background: rgba(255,255,255,0.02); }
+    .faq-icon { font-size: 12px; color: var(--muted); transition: transform 0.2s; flex-shrink: 0; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); color: var(--accent); }
+    .faq-a {
+      display: none; padding: 0 18px 16px;
+      font-size: 13px; color: var(--muted); line-height: 1.7;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── Contact ───────────────────────────────────────────────────────── */
+    #contact { background: var(--bg); }
+    .contact-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 48px; margin-top: 48px; align-items: start;
+    }
+    @media (max-width: 640px) { .contact-layout { grid-template-columns: 1fr; } }
+    .contact-info { }
+    .contact-info p { color: var(--muted); font-size: 14px; line-height: 1.7; margin-bottom: 24px; }
+    .contact-method { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .cm-icon { font-size: 18px; }
+    .cm-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted2); }
+    .cm-value { font-size: 14px; font-weight: 500; }
+    .contact-form { background: var(--s2); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .form-row { margin-bottom: 14px; }
+    .form-row label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .form-row input, .form-row textarea, .form-row select {
+      width: 100%; background: var(--s3); border: 1px solid var(--border2);
+      border-radius: var(--r-sm); padding: 10px 14px;
+      color: var(--text); font-size: 13px; outline: none;
+      transition: border-color 0.15s; font-family: inherit;
+    }
+    .form-row input:focus, .form-row textarea:focus { border-color: var(--accent); }
+    .form-row textarea { resize: vertical; min-height: 100px; }
+    .btn-submit {
+      width: 100%; background: var(--accent); color: white; border: none;
+      border-radius: var(--r-sm); padding: 12px;
+      font-size: 14px; font-weight: 700; cursor: pointer; transition: opacity 0.15s;
+    }
+    .btn-submit:hover { opacity: 0.85; }
+
+    /* ── Modal (Terms / Privacy) ───────────────────────────────────────── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center; padding: 24px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--s2); border: 1px solid var(--border);
+      border-radius: 16px; width: 100%; max-width: 640px;
+      max-height: 80vh; overflow-y: auto;
+      padding: 32px; position: relative;
+    }
+    .modal-box h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 20px; }
+    .modal-box h4 { font-size: 14px; font-weight: 700; margin: 20px 0 8px; }
+    .modal-box p, .modal-box li { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 10px; }
+    .modal-box ul { padding-left: 18px; }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      background: var(--s3); border: 1px solid var(--border);
+      border-radius: 50%; width: 30px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--muted); font-size: 14px;
+      transition: all 0.15s;
+    }
+    .modal-close:hover { border-color: var(--border2); color: var(--text); }
+
+    /* ── Footer ────────────────────────────────────────────────────────── */
+    footer {
+      background: var(--s1); border-top: 1px solid var(--border);
+      padding: 40px 24px 24px;
+    }
+    .footer-inner { max-width: 960px; margin: 0 auto; }
+    .footer-top {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 32px; flex-wrap: wrap; margin-bottom: 32px;
+    }
+    .footer-brand .fb-logo { font-size: 16px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .footer-brand .fb-logo span { color: var(--accent); }
+    .footer-brand p { font-size: 12px; color: var(--muted); max-width: 220px; line-height: 1.6; }
+    .footer-links { display: flex; gap: 40px; flex-wrap: wrap; }
+    .fl-group h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted2); margin-bottom: 12px; }
+    .fl-group a { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; transition: color 0.15s; cursor: pointer; }
+    .fl-group a:hover { color: var(--text); }
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: 12px; color: var(--muted2); }
+
+    /* ── Toast ─────────────────────────────────────────────────────────── */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--s2); border: 1px solid var(--border2);
+      border-radius: 10px; padding: 11px 20px;
+      font-size: 13px; font-weight: 500;
+      transition: transform 0.3s ease; z-index: 9999;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── Util ──────────────────────────────────────────────────────────── */
+    .mt-8  { margin-top: 8px;  }
+    .mt-16 { margin-top: 16px; }
+    .color-accent { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAV ═══════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo">
+    subscribed<span>.in</span>
+    <sub>beta</sub>
+  </div>
+  <div class="nav-links">
+    <a href="#calculator">Calculator</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQs</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('calculator').scrollIntoView({behavior:'smooth'})">Try It Free</button>
+</nav>
+
+<!-- ═══════════════════════════ HERO ══════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-badge">Free · No sign-up · No data stored</div>
+  <h1 class="hero-title">Know exactly what<br>subscriptions <em>cost you</em></h1>
+  <p class="hero-sub">India's most complete subscription calculator. Pick your plans, see your real monthly burn, and compare against the Indian average — in under 60 seconds.</p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="document.getElementById('calculator').scrollIntoView({behavior:'smooth'})">Calculate My Cost →</button>
+    <button class="btn-ghost" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">How it works</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ STATS ═════════════════════════════════════ -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-n">₹2,400+</div>
+      <div class="stat-label">wasted annually on forgotten or unused subscriptions</div>
+    </div>
+    <div>
+      <div class="stat-n">6–8</div>
+      <div class="stat-label">average active subscriptions per urban Indian household</div>
+    </div>
+    <div>
+      <div class="stat-n">₹850</div>
+      <div class="stat-label">average monthly subscription spend per Indian user</div>
+    </div>
+    <div>
+      <div class="stat-n">38%</div>
+      <div class="stat-label">of users don't know their exact monthly subscription total</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ CALCULATOR ════════════════════════════════ -->
+<section id="calculator">
+  <div class="section-inner">
+    <div class="section-tag">The Tool</div>
+    <h2 class="section-title">Your Subscription Calculator</h2>
+    <p class="section-sub">Select your active subscriptions and pick the right plan. Your total updates in real time.</p>
+
+    <div class="calc-layout">
+      <!-- Left: Picker -->
+      <div id="leftCol"></div>
+
+      <!-- Right: Summary -->
+      <div class="sidebar">
+        <div class="summary-card">
+          <div class="summary-label">Your Total</div>
+          <div class="total-num" id="totalAmount">₹0</div>
+          <div class="total-meta" id="totalMeta">per month · 0 subscriptions</div>
+
+          <div class="toggle-row">
+            <button class="on" onclick="setPeriod('month')">Monthly</button>
+            <button onclick="setPeriod('year')">Annual</button>
+          </div>
+
+          <div id="emptyMsg" class="empty-msg">
+            <div class="e-icon">☝️</div>
+            Select subscriptions above to begin
+          </div>
+
+          <div id="summaryBody" style="display:none">
+            <div class="bench">
+              <div class="bench-lbl">vs. Indian Average · ₹850/mo</div>
+              <div class="bench-track">
+                <div class="bench-fill" id="benchFill" style="width:0%"></div>
+                <div class="bench-avg" id="benchAvg" style="left:50%"></div>
+              </div>
+              <div class="bench-range"><span>₹0</span><span id="benchMax">₹1,700</span></div>
+              <div class="bench-verdict" id="benchVerdict"></div>
+            </div>
+            <div class="breakdown" id="breakdown"></div>
+            <div id="tipCard"></div>
+          </div>
+
+          <button class="btn-share-big" onclick="shareResult()">📤 Share My Result</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════ ABOUT ════════════════════════════════════ -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-tag">About subscribed.in</div>
+    <h2 class="section-title">Built for India's<br>subscription economy</h2>
+
+    <div class="about-grid">
+      <div class="about-features">
+        <div class="about-feat">
+          <div class="feat-icon">🎯</div>
+          <div>
+            <div class="feat-title">India-first pricing</div>
+            <div class="feat-desc">Every price is in INR, GST-aware, and reflects what Indian users actually pay — not US or global pricing. Plans updated regularly.</div>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="feat-icon">🔒</div>
+          <div>
+            <div class="feat-title">Zero data collection</div>
+            <div class="feat-desc">Everything runs in your browser. We don't store your selections, email, or any personal information. No cookies, no tracking.</div>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="feat-icon">⚡</div>
+          <div>
+            <div class="feat-title">Multi-tier plan support</div>
+            <div class="feat-desc">Netflix has 4 plans. Spotify has 5. We support every tier so your total is accurate, not an approximation.</div>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="feat-icon">📊</div>
+          <div>
+            <div class="feat-title">Benchmarked against reality</div>
+            <div class="feat-desc">See how your spend compares to the Indian average — so you know whether you're a minimalist or a power subscriber.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual">
+        <div class="av-stat">
+          <div class="av-stat-n">30+</div>
+          <div class="av-stat-l">Subscription services tracked</div>
+        </div>
+        <div class="av-divider"></div>
+        <div class="av-stat">
+          <div class="av-stat-n">100+</div>
+          <div class="av-stat-l">Pricing tiers covered</div>
+        </div>
+        <div class="av-divider"></div>
+        <div class="av-stat">
+          <div class="av-stat-n">6</div>
+          <div class="av-stat-l">Categories: OTT, Music, Productivity, Food, Fitness, News</div>
+        </div>
+        <div class="av-divider"></div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6">
+          subscribed.in is an independent tool. We are not affiliated with or endorsed by any of the subscription services listed.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════ FAQ ══════════════════════════════════════ -->
+<section id="faq">
+  <div class="section-inner">
+    <div class="section-tag">FAQs</div>
+    <h2 class="section-title">Common questions</h2>
+    <p class="section-sub">Everything you need to know about the calculator and how it works.</p>
+
+    <div class="faq-grid" id="faqGrid"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════ CONTACT ══════════════════════════════════ -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Contact Us</h2>
+
+    <div class="contact-layout">
+      <div class="contact-info">
+        <p>Found a wrong price? Know a subscription we're missing? Want to suggest a feature? We're a small team and we read every message.</p>
+        <div class="contact-method">
+          <div class="cm-icon">✉️</div>
+          <div>
+            <div class="cm-label">Email</div>
+            <div class="cm-value">hello@subscribed.in</div>
+          </div>
+        </div>
+        <div class="contact-method">
+          <div class="cm-icon">🐦</div>
+          <div>
+            <div class="cm-label">Twitter / X</div>
+            <div class="cm-value">@subscribedin</div>
+          </div>
+        </div>
+        <div class="contact-method">
+          <div class="cm-icon">📍</div>
+          <div>
+            <div class="cm-label">Based in</div>
+            <div class="cm-value">Bangalore, India</div>
+          </div>
+        </div>
+        <div style="margin-top:24px;padding:16px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);">
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;">💡 Report a wrong price</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.6">Prices change frequently. If you spot an error, please let us know the service name, the current correct price, and your source — we'll update it within 48 hours.</div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-row">
+          <label>Your Name</label>
+          <input type="text" placeholder="Rahul Sharma" />
+        </div>
+        <div class="form-row">
+          <label>Email</label>
+          <input type="email" placeholder="you@example.com" />
+        </div>
+        <div class="form-row">
+          <label>Subject</label>
+          <select>
+            <option>Wrong / outdated price</option>
+            <option>Missing subscription service</option>
+            <option>Feature suggestion</option>
+            <option>General feedback</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Message</label>
+          <textarea placeholder="Tell us what's on your mind…"></textarea>
+        </div>
+        <button class="btn-submit" onclick="handleFormSubmit(this)">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="fb-logo">subscribed<span>.in</span></div>
+        <p>India's free subscription cost calculator. Know what you pay. Cut what you don't use.</p>
+      </div>
+      <div class="footer-links">
+        <div class="fl-group">
+          <h4>Tool</h4>
+          <a onclick="document.getElementById('calculator').scrollIntoView({behavior:'smooth'})">Calculator</a>
+          <a onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">About</a>
+          <a onclick="document.getElementById('faq').scrollIntoView({behavior:'smooth'})">FAQs</a>
+        </div>
+        <div class="fl-group">
+          <h4>Company</h4>
+          <a onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</a>
+          <a onclick="openModal('terms')">Terms of Use</a>
+          <a onclick="openModal('privacy')">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 subscribed.in — All prices are approximate and may vary. Not affiliated with any subscription service.</p>
+      <p>Made in Bangalore 🇮🇳</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════ MODALS ════════════════════════════════════ -->
+<div class="modal-overlay" id="modalTerms" onclick="closeModalOnBg(event,'modalTerms')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('terms')">✕</button>
+    <h3>Terms of Use</h3>
+    <p>Last updated: May 2026</p>
+
+    <h4>1. Acceptance of Terms</h4>
+    <p>By accessing or using subscribed.in ("the Site"), you agree to these Terms of Use. If you do not agree, please do not use the Site.</p>
+
+    <h4>2. Purpose of the Tool</h4>
+    <p>subscribed.in provides a free, browser-based calculator to help users estimate their monthly and annual subscription expenditure. All calculations are for informational and educational purposes only.</p>
+
+    <h4>3. Accuracy of Pricing Data</h4>
+    <p>We make reasonable efforts to keep subscription prices accurate and up to date. However, prices can change at any time. subscribed.in makes no warranty that prices displayed are current, complete, or error-free. Always verify pricing directly on the subscription provider's official website before making any financial decision.</p>
+
+    <h4>4. No Affiliation</h4>
+    <p>subscribed.in is an independent tool and is not affiliated with, endorsed by, or partnered with Netflix, Amazon, Spotify, or any other subscription service listed on this Site. All trademarks are the property of their respective owners.</p>
+
+    <h4>5. Limitation of Liability</h4>
+    <p>To the maximum extent permitted by law, subscribed.in and its operators shall not be liable for any direct, indirect, incidental, or consequential damages arising from your use of this Site or reliance on the information provided.</p>
+
+    <h4>6. Intellectual Property</h4>
+    <p>The design, code, and content of subscribed.in are the intellectual property of subscribed.in. You may not reproduce, distribute, or create derivative works without explicit written permission.</p>
+
+    <h4>7. Changes to Terms</h4>
+    <p>We reserve the right to update these Terms at any time. Continued use of the Site after changes constitutes your acceptance of the revised Terms.</p>
+
+    <h4>8. Governing Law</h4>
+    <p>These Terms are governed by the laws of India. Any disputes arising shall be subject to the exclusive jurisdiction of courts in Bangalore, Karnataka.</p>
+
+    <h4>9. Contact</h4>
+    <p>For questions about these Terms, email us at hello@subscribed.in.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalPrivacy" onclick="closeModalOnBg(event,'modalPrivacy')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('privacy')">✕</button>
+    <h3>Privacy Policy</h3>
+    <p>Last updated: May 2026</p>
+
+    <h4>1. Overview</h4>
+    <p>subscribed.in is designed with privacy as a default, not an afterthought. We collect no personal information from users of the calculator tool.</p>
+
+    <h4>2. What We Do NOT Collect</h4>
+    <ul>
+      <li>No account or sign-up information</li>
+      <li>No email address or contact details (unless you submit our contact form)</li>
+      <li>No subscription selections or calculated totals</li>
+      <li>No browsing history or behavioural data</li>
+      <li>No device fingerprints or unique identifiers</li>
+    </ul>
+
+    <h4>3. How the Calculator Works</h4>
+    <p>All calculator logic runs entirely within your browser using JavaScript. No data you enter is transmitted to our servers. When you close or refresh the page, your selections are cleared.</p>
+
+    <h4>4. Contact Form Data</h4>
+    <p>If you use our contact form, we collect your name, email address, and message solely to respond to your inquiry. This data is not sold, shared with third parties, or used for marketing.</p>
+
+    <h4>5. Cookies and Analytics</h4>
+    <p>We may use minimal, privacy-respecting analytics (such as page view counts) to understand general usage patterns. No personally identifiable information is collected. We do not use advertising cookies or third-party tracking pixels.</p>
+
+    <h4>6. Third-Party Services</h4>
+    <p>We use Google Fonts for typography. Google may log your IP address when the font files are requested. We do not control Google's data practices — please refer to Google's Privacy Policy for details.</p>
+
+    <h4>7. Data Security</h4>
+    <p>Since we do not store user data from the calculator, there is minimal risk of data breach related to your subscription information.</p>
+
+    <h4>8. Children's Privacy</h4>
+    <p>This Site is not directed at children under 13. We do not knowingly collect information from children.</p>
+
+    <h4>9. Changes to This Policy</h4>
+    <p>We may update this Privacy Policy periodically. We will post the revised version on this page with an updated date.</p>
+
+    <h4>10. Contact</h4>
+    <p>For privacy-related questions, contact us at hello@subscribed.in.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════ SCRIPT ═══════════════════════════════════ -->
+<script>
+/* ── Data — loaded from subscriptions.json ─────────────────────────────── */
+let CATEGORIES = [];
+
+const FAQS = [
+  { q:'How does the calculator work?', a:'You select your active subscriptions and choose the plan tier you\'re on. The calculator adds up the monthly cost in real time, with no data sent to any server — everything runs locally in your browser.' },
+  { q:'Is my data stored anywhere?', a:'No. Absolutely nothing is stored. Your subscription selections exist only in your browser tab. When you close or refresh the page, everything is cleared. We have no access to what you select.' },
+  { q:'How current are the prices?', a:'We update prices manually on a regular basis. Because subscription prices change frequently, always verify the exact price on the provider\'s official website — especially before making an annual payment.' },
+  { q:'Why does it show a monthly equivalent for annual plans?', a:'To give you a like-for-like comparison, annual plan prices are shown as a monthly equivalent (annual price ÷ 12). This makes it easier to compare the true cost of monthly vs. annual billing.' },
+  { q:'Can I add a subscription that\'s not listed?', a:'Yes. At the bottom of the subscription list, there\'s a "Add a custom subscription" section. Enter the name and your monthly cost, and it\'ll be included in your total.' },
+  { q:'What does the Indian average benchmark mean?', a:'The benchmark (₹850/month) is an estimate of the average urban Indian consumer\'s total monthly subscription spend, based on publicly available market research. It\'s a reference point, not a prescription.' },
+  { q:'Are the prices inclusive of GST?', a:'We aim to show GST-inclusive prices where applicable, but this varies by provider and plan. Some services bill GST separately. Check your billing statement to confirm what you\'re actually charged.' },
+  { q:'Is subscribed.in affiliated with any subscription service?', a:'No. subscribed.in is fully independent. We are not affiliated with, paid by, or endorsed by Netflix, Amazon, Spotify, or any other service listed here. All logos and trademarks belong to their respective owners.' }
+];
+
+/* ── State ─────────────────────────────────────────────────────────────── */
+const selectedTiers  = {};
+const selectedSingle = new Set();
+const expanded       = new Set();
+let customSubs = [], customCtr = 0, period = 'month';
+
+/* ── Helpers ───────────────────────────────────────────────────────────── */
+const isMulti  = s => !!s.tiers;
+const isActive = s => isMulti(s) ? !!selectedTiers[s.id] : selectedSingle.has(s.id);
+function subPrice(s) {
+  if (isMulti(s)) { const t=selectedTiers[s.id]; return t ? (s.tiers.find(x=>x.id===t)?.price||0) : 0; }
+  return selectedSingle.has(s.id) ? s.price : 0;
+}
+function monthlyTotal() {
+  return CATEGORIES.reduce((a,c)=>a+c.subs.reduce((b,s)=>b+subPrice(s),0),0)
+       + customSubs.reduce((a,s)=>a+s.price,0);
+}
+function totalCount() {
+  return CATEGORIES.reduce((a,c)=>a+c.subs.filter(s=>subPrice(s)>0).length,0) + customSubs.length;
+}
+function catTotal(id) {
+  const c=CATEGORIES.find(x=>x.id===id); return c?c.subs.reduce((a,s)=>a+subPrice(s),0):0;
+}
+function fmtINR(n) {
+  if(n>=1000) return '₹'+(n/1000).toFixed(n%1000===0?0:1)+'K';
+  return '₹'+Math.round(n).toLocaleString('en-IN');
+}
+function findSub(id) { for(const c of CATEGORIES) for(const s of c.subs) if(s.id===id) return s; }
+
+/* ── Interactions ──────────────────────────────────────────────────────── */
+function handleCard(id) {
+  const s = findSub(id);
+  if (!s) return;
+  if (isMulti(s)) {
+    expanded.has(id) ? expanded.delete(id) : expanded.add(id);
+  } else {
+    selectedSingle.has(id) ? selectedSingle.delete(id) : selectedSingle.add(id);
+  }
+  updateCard(s); renderSummary();
+}
+function handleTier(subId, tierId, e) {
+  e.stopPropagation();
+  const s = findSub(subId);
+  if (!s) return;
+  selectedTiers[subId] = selectedTiers[subId]===tierId ? undefined : tierId;
+  if (!selectedTiers[subId]) delete selectedTiers[subId];
+  updateCard(s); renderSummary();
+}
+function updateCard(s) {
+  const card = document.querySelector(`[data-sub="${s.id}"]`);
+  if (!card) return;
+  const active = isActive(s);
+  const exp    = expanded.has(s.id);
+  card.classList.toggle('active', active);
+  card.classList.toggle('expanded', exp);
+  const lbl = card.querySelector('.sub-price-label');
+  if (isMulti(s)) {
+    const tid = selectedTiers[s.id];
+    if (tid) {
+      const t = s.tiers.find(x=>x.id===tid);
+      lbl.textContent = `${t.name} · ₹${t.price}/mo`;
+      lbl.className = 'sub-price-label active-tier';
+    } else {
+      lbl.textContent = `${s.tiers.length} plans · tap to choose`;
+      lbl.className = 'sub-price-label';
+    }
+    card.querySelectorAll('.tier-option').forEach(o => o.classList.toggle('selected', o.dataset.tier===selectedTiers[s.id]));
+  }
+}
+
+/* ── Summary ───────────────────────────────────────────────────────────── */
+function renderSummary() {
+  const mt = monthlyTotal(), n = totalCount();
+  const disp = period==='month' ? mt : mt*12;
+  document.getElementById('totalAmount').textContent = fmtINR(disp);
+  document.getElementById('totalMeta').textContent = `per ${period==='month'?'month':'year'} · ${n} subscription${n!==1?'s':''}`;
+  const empty = n===0;
+  document.getElementById('emptyMsg').style.display   = empty?'block':'none';
+  document.getElementById('summaryBody').style.display = empty?'none':'block';
+  if (!empty) {
+    const avg=850, max=Math.max(mt*1.2,avg*2);
+    document.getElementById('benchFill').style.width = Math.min((mt/max)*100,100)+'%';
+    document.getElementById('benchAvg').style.left   = Math.min((avg/max)*100,100)+'%';
+    document.getElementById('benchMax').textContent  = fmtINR(max);
+    const diff=mt-avg, dp=Math.round(Math.abs(diff)/avg*100);
+    document.getElementById('benchVerdict').innerHTML =
+      diff<-100 ? `<span style="color:var(--green)">✓ ${dp}% below the Indian average</span>` :
+      diff>500  ? `<span style="color:var(--red)">↑ ${dp}% above the Indian average</span>` :
+                  `<span style="color:var(--orange)">≈ Close to the Indian average</span>`;
+    let bh='<div class="bd-head">By Category</div>';
+    let any=false;
+    for(const cat of CATEGORIES){
+      const a=catTotal(cat.id); if(!a) continue; any=true;
+      bh+=`<div class="bd-row"><div class="bd-left"><div class="bd-dot" style="background:${cat.color}"></div><span>${cat.name}</span></div><div class="bd-amt">${fmtINR(period==='month'?a:a*12)}</div></div>`;
+    }
+    if(customSubs.length){const ct=customSubs.reduce((a,s)=>a+s.price,0);bh+=`<div class="bd-row"><div class="bd-left"><div class="bd-dot" style="background:var(--muted2)"></div><span>Custom</span></div><div class="bd-amt">${fmtINR(period==='month'?ct:ct*12)}</div></div>`;}
+    document.getElementById('breakdown').innerHTML = any||customSubs.length ? bh : '';
+    document.getElementById('tipCard').innerHTML =
+      mt<500 ? '<div class="tip g">💡 Well below the Indian average — you\'re a subscription minimalist.</div>' :
+      mt>2000 ? `<div class="tip b">⚠️ ₹${(mt*12).toLocaleString('en-IN')}/yr on subscriptions. Worth auditing for unused plans.</div>` :
+      `<div class="tip w">📊 You spend ₹${(mt*12).toLocaleString('en-IN')}/yr — close to the Indian average of ₹10,200/yr.</div>`;
+  }
+}
+
+function setPeriod(p) {
+  period=p;
+  document.querySelectorAll('.toggle-row button').forEach((b,i)=>b.classList.toggle('on',(i===0&&p==='month')||(i===1&&p==='year')));
+  renderSummary();
+}
+
+/* ── Custom subs ───────────────────────────────────────────────────────── */
+function addCustom() {
+  const ne=document.getElementById('cName'), pe=document.getElementById('cPrice');
+  const name=ne.value.trim(), price=parseFloat(pe.value);
+  if(!name||isNaN(price)||price<=0) return;
+  customSubs.push({id:'c'+(++customCtr),name,price});
+  ne.value=''; pe.value='';
+  renderCustomList(); renderSummary();
+}
+function removeCustom(id) { customSubs=customSubs.filter(s=>s.id!==id); renderCustomList(); renderSummary(); }
+function renderCustomList() {
+  document.getElementById('customList').innerHTML = customSubs.map(s=>
+    `<div class="custom-item"><span>${s.name}</span><div class="ci-right"><span class="ci-price">₹${s.price}/mo</span><button class="ci-del" onclick="removeCustom('${s.id}')">×</button></div></div>`
+  ).join('');
+}
+
+/* ── Share ─────────────────────────────────────────────────────────────── */
+function shareResult() {
+  const t=monthlyTotal(),n=totalCount();
+  const txt=`I spend ₹${t.toLocaleString('en-IN')}/month on ${n} subscription${n!==1?'s':''} (₹${(t*12).toLocaleString('en-IN')}/year). What about you? 👉 subscribed.in`;
+  if(navigator.share) navigator.share({title:'My Subscription Cost',text:txt,url:'https://subscribed.in'}).catch(()=>copyToClipboard(txt));
+  else copyToClipboard(txt);
+}
+function copyToClipboard(t){navigator.clipboard.writeText(t).then(()=>toast('📋 Copied to clipboard!')).catch(()=>toast('Unable to copy'));}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2500);}
+
+/* ── Modals ────────────────────────────────────────────────────────────── */
+function openModal(id){document.getElementById('modal'+id.charAt(0).toUpperCase()+id.slice(1)).classList.add('open');}
+function closeModal(id){document.getElementById('modal'+id.charAt(0).toUpperCase()+id.slice(1)).classList.remove('open');}
+function closeModalOnBg(e,id){if(e.target===document.getElementById(id)) document.getElementById(id).classList.remove('open');}
+
+/* ── Contact form ──────────────────────────────────────────────────────── */
+function handleFormSubmit(btn) {
+  btn.textContent = '✓ Message sent!';
+  btn.style.background = 'var(--green)';
+  btn.disabled = true;
+  setTimeout(()=>{btn.textContent='Send Message';btn.style.background='';btn.disabled=false;},3000);
+}
+
+/* ── FAQ ───────────────────────────────────────────────────────────────── */
+function buildFAQ() {
+  document.getElementById('faqGrid').innerHTML = FAQS.map((f,i)=>
+    `<div class="faq-item" id="faq${i}">
+      <div class="faq-q" onclick="toggleFAQ(${i})">
+        <span>${f.q}</span><span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">${f.a}</div>
+    </div>`
+  ).join('');
+}
+function toggleFAQ(i){document.getElementById('faq'+i).classList.toggle('open');}
+
+/* ── Build Calculator UI ───────────────────────────────────────────────── */
+function buildCalc() {
+  let html='';
+  for(const cat of CATEGORIES){
+    html+=`<div class="category">
+      <div class="cat-header"><div class="cat-dot" style="background:${cat.color}"></div>${cat.name}</div>
+      <div class="sub-grid">`;
+    for(const s of cat.subs){
+      const multi=isMulti(s);
+      html+=`<div class="sub-card" data-sub="${s.id}">
+        <div class="sub-card-head" onclick="handleCard('${s.id}')">
+          <div class="sub-icon">${s.icon}</div>
+          <div class="sub-info">
+            <div class="sub-name">${s.name}</div>
+            <div class="sub-price-label">${multi?`${s.tiers.length} plans · tap to choose`:`₹${s.price}/mo · ${s.desc}`}</div>
+          </div>
+          ${multi?`<span class="sub-chevron">▼</span>`:`<div class="sub-check"></div>`}
+        </div>`;
+      if(multi){
+        html+=`<div class="tier-picker"><div class="tier-label">Choose your plan</div>`;
+        for(const t of s.tiers)
+          html+=`<div class="tier-option" data-tier="${t.id}" onclick="handleTier('${s.id}','${t.id}',event)">
+            <div class="tier-radio"></div>
+            <div class="tier-info"><div class="tier-name">${t.name}</div><div class="tier-desc">${t.desc}</div></div>
+            <div class="tier-price">₹${t.price}/mo</div>
+          </div>`;
+        html+=`</div>`;
+      }
+      html+=`</div>`;
+    }
+    html+=`</div></div>`;
+  }
+  html+=`<div class="custom-section">
+    <div class="custom-title">+ Add a custom subscription</div>
+    <div class="custom-row">
+      <input type="text" id="cName" placeholder="e.g. LinkedIn Premium…" />
+      <input type="number" id="cPrice" placeholder="₹/mo" min="1" />
+      <button class="btn-add-c" onclick="addCustom()">Add</button>
+    </div>
+    <div class="custom-list" id="customList"></div>
+  </div>`;
+  document.getElementById('leftCol').innerHTML=html;
+}
+
+/* ── Bootstrap: fetch data then init ───────────────────────────────────── */
+fetch('subscriptions.json')
+  .then(r => r.json())
+  .then(data => {
+    CATEGORIES = data;
+    buildCalc();
+    buildFAQ();
+    renderSummary();
+  })
+  .catch(() => {
+    document.getElementById('leftCol').innerHTML =
+      '<p style="color:var(--red);padding:24px">Failed to load subscription data. Please refresh the page.</p>';
+  });
+</script>
+</body>
+</html>

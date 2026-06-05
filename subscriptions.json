@@ -1,0 +1,212 @@
+[
+  {
+    "id": "ott",
+    "name": "OTT & Video",
+    "color": "#7c6bff",
+    "subs": [
+      {
+        "id": "netflix", "name": "Netflix", "icon": "🎬",
+        "tiers": [
+          { "id": "mobile",   "name": "Mobile",   "desc": "1 screen · 480p",   "price": 149 },
+          { "id": "basic",    "name": "Basic",    "desc": "1 screen · 1080p",   "price": 199 },
+          { "id": "standard", "name": "Standard", "desc": "2 screens · 1080p",  "price": 499 },
+          { "id": "premium",  "name": "Premium",  "desc": "4 screens · 4K",     "price": 649 }
+        ]
+      },
+      {
+        "id": "prime", "name": "Amazon Prime", "icon": "📦",
+        "tiers": [
+          { "id": "monthly",   "name": "Monthly",   "desc": "Billed monthly",         "price": 299 },
+          { "id": "quarterly", "name": "Quarterly", "desc": "₹599 billed quarterly",  "price": 200 },
+          { "id": "annual",    "name": "Annual",    "desc": "₹1,499 billed yearly",   "price": 125 }
+        ]
+      },
+      {
+        "id": "hotstar", "name": "Disney+ Hotstar", "icon": "⭐",
+        "tiers": [
+          { "id": "super_mo",   "name": "Super Monthly",   "desc": "HD · 2 screens",     "price": 299 },
+          { "id": "premium_mo", "name": "Premium Monthly", "desc": "4K · 4 screens",     "price": 499 },
+          { "id": "super_yr",   "name": "Super Annual",    "desc": "₹1,499/yr · HD",     "price": 125 },
+          { "id": "premium_yr", "name": "Premium Annual",  "desc": "₹1,999/yr · 4K",     "price": 167 }
+        ]
+      },
+      {
+        "id": "sonyliv", "name": "SonyLIV", "icon": "📺",
+        "tiers": [
+          { "id": "monthly", "name": "Monthly", "desc": "All content", "price": 299 },
+          { "id": "annual",  "name": "Annual",  "desc": "₹999/yr",     "price": 83  }
+        ]
+      },
+      {
+        "id": "zee5", "name": "ZEE5", "icon": "🎭",
+        "tiers": [
+          { "id": "monthly", "name": "Monthly", "desc": "All content", "price": 99 },
+          { "id": "annual",  "name": "Annual",  "desc": "₹365/yr",     "price": 30 }
+        ]
+      },
+      {
+        "id": "jiocinema", "name": "JioCinema", "icon": "🍿",
+        "tiers": [
+          { "id": "mo", "name": "Monthly", "desc": "4K · 5 screens", "price": 29 },
+          { "id": "yr", "name": "Annual",  "desc": "₹299/yr",        "price": 25 }
+        ]
+      },
+      { "id": "appletv",  "name": "Apple TV+",    "icon": "🍎", "price": 99, "desc": "Monthly" },
+      { "id": "mxplayer", "name": "MX Player Pro", "icon": "▶️", "price": 99, "desc": "Monthly" }
+    ]
+  },
+  {
+    "id": "music",
+    "name": "Music & Audio",
+    "color": "#e84393",
+    "subs": [
+      {
+        "id": "spotify", "name": "Spotify", "icon": "🎵",
+        "tiers": [
+          { "id": "mini",       "name": "Mini",       "desc": "Short-term plans (avg)",  "price": 59  },
+          { "id": "individual", "name": "Individual", "desc": "1 account · full access", "price": 119 },
+          { "id": "duo",        "name": "Duo",        "desc": "2 accounts",              "price": 149 },
+          { "id": "family",     "name": "Family",     "desc": "6 accounts",              "price": 179 },
+          { "id": "student",    "name": "Student",    "desc": "Verified students",       "price": 59  }
+        ]
+      },
+      {
+        "id": "ytpremium", "name": "YouTube Premium", "icon": "▶️",
+        "tiers": [
+          { "id": "individual", "name": "Individual", "desc": "Ad-free + YT Music", "price": 139 },
+          { "id": "family",     "name": "Family",     "desc": "Up to 5 members",    "price": 209 },
+          { "id": "student",    "name": "Student",    "desc": "Verified students",  "price": 79  }
+        ]
+      },
+      {
+        "id": "applemusic", "name": "Apple Music", "icon": "🎶",
+        "tiers": [
+          { "id": "individual", "name": "Individual", "desc": "Spatial audio",    "price": 99  },
+          { "id": "family",     "name": "Family",     "desc": "Up to 6 members",  "price": 149 },
+          { "id": "student",    "name": "Student",    "desc": "Verified students", "price": 49  }
+        ]
+      },
+      { "id": "gaana", "name": "Gaana Plus", "icon": "🎸", "price": 99, "desc": "Monthly" }
+    ]
+  },
+  {
+    "id": "productivity",
+    "name": "Productivity & Cloud",
+    "color": "#00c896",
+    "subs": [
+      {
+        "id": "ms365", "name": "Microsoft 365", "icon": "💼",
+        "tiers": [
+          { "id": "personal", "name": "Personal", "desc": "1 user · 1TB OneDrive", "price": 489 },
+          { "id": "family",   "name": "Family",   "desc": "6 users · 1TB each",    "price": 619 }
+        ]
+      },
+      {
+        "id": "gone", "name": "Google One", "icon": "☁️",
+        "tiers": [
+          { "id": "100", "name": "100 GB", "desc": "Basic storage",    "price": 130  },
+          { "id": "200", "name": "200 GB", "desc": "Shared family",    "price": 210  },
+          { "id": "2tb", "name": "2 TB",   "desc": "Shared family",    "price": 650  },
+          { "id": "5tb", "name": "5 TB",   "desc": "Power users",      "price": 1300 }
+        ]
+      },
+      {
+        "id": "notion", "name": "Notion", "icon": "📝",
+        "tiers": [
+          { "id": "plus",     "name": "Plus",     "desc": "Individuals", "price": 960  },
+          { "id": "business", "name": "Business", "desc": "Teams",       "price": 1600 }
+        ]
+      },
+      {
+        "id": "canva", "name": "Canva Pro", "icon": "🎨",
+        "tiers": [
+          { "id": "monthly", "name": "Monthly", "desc": "All pro features", "price": 499 },
+          { "id": "annual",  "name": "Annual",  "desc": "₹3,999/yr",        "price": 333 }
+        ]
+      },
+      {
+        "id": "adobe", "name": "Adobe CC", "icon": "✏️",
+        "tiers": [
+          { "id": "single",  "name": "Single App", "desc": "One app (e.g. Photoshop)", "price": 1675 },
+          { "id": "all",     "name": "All Apps",   "desc": "Full Creative Cloud",      "price": 4230 },
+          { "id": "student", "name": "Student",    "desc": "All apps · discounted",    "price": 1596 }
+        ]
+      },
+      {
+        "id": "dropbox", "name": "Dropbox", "icon": "📂",
+        "tiers": [
+          { "id": "plus",       "name": "Plus",       "desc": "2 TB storage", "price": 999  },
+          { "id": "essentials", "name": "Essentials", "desc": "3 TB + eSign", "price": 1500 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "food",
+    "name": "Food & Delivery",
+    "color": "#f0a030",
+    "subs": [
+      {
+        "id": "zomato", "name": "Zomato Gold", "icon": "🍕",
+        "tiers": [
+          { "id": "monthly",   "name": "Monthly",   "desc": "Billed monthly",         "price": 299 },
+          { "id": "quarterly", "name": "Quarterly", "desc": "₹399 billed quarterly",  "price": 133 },
+          { "id": "annual",    "name": "Annual",    "desc": "₹999 billed yearly",      "price": 83  }
+        ]
+      },
+      {
+        "id": "swiggy", "name": "Swiggy One", "icon": "🛵",
+        "tiers": [
+          { "id": "monthly", "name": "Monthly", "desc": "Free delivery + discounts", "price": 299 },
+          { "id": "annual",  "name": "Annual",  "desc": "₹999/yr · save 72%",        "price": 83  }
+        ]
+      },
+      { "id": "blinkit", "name": "Blinkit Pass", "icon": "⚡", "price": 99, "desc": "Monthly" },
+      { "id": "zepto",   "name": "Zepto Pass",   "icon": "🟡", "price": 99, "desc": "Monthly" }
+    ]
+  },
+  {
+    "id": "fitness",
+    "name": "Fitness & Wellness",
+    "color": "#e85050",
+    "subs": [
+      {
+        "id": "cult", "name": "Cult.fit", "icon": "💪",
+        "tiers": [
+          { "id": "lite",     "name": "Lite",     "desc": "8 sessions/month",      "price": 899  },
+          { "id": "standard", "name": "Standard", "desc": "1 session/day",         "price": 1999 },
+          { "id": "elite",    "name": "Elite",    "desc": "Unlimited + trainer",   "price": 3499 }
+        ]
+      },
+      {
+        "id": "headspace", "name": "Headspace", "icon": "🧘",
+        "tiers": [
+          { "id": "monthly", "name": "Monthly", "desc": "Meditation & sleep",   "price": 499 },
+          { "id": "annual",  "name": "Annual",  "desc": "₹2,999/yr · save 50%", "price": 250 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "news",
+    "name": "News & Reading",
+    "color": "#60c5f0",
+    "subs": [
+      {
+        "id": "theken", "name": "The Ken", "icon": "📰",
+        "tiers": [
+          { "id": "monthly", "name": "Monthly", "desc": "Unlimited stories",      "price": 799 },
+          { "id": "annual",  "name": "Annual",  "desc": "₹5,000/yr · save 48%",  "price": 417 }
+        ]
+      },
+      {
+        "id": "kindle", "name": "Kindle Unlimited", "icon": "📚",
+        "tiers": [
+          { "id": "monthly", "name": "Monthly", "desc": "3M+ titles", "price": 169 },
+          { "id": "annual",  "name": "Annual",  "desc": "₹1,690/yr",  "price": 141 }
+        ]
+      },
+      { "id": "scroll", "name": "Scroll+", "icon": "📜", "price": 99, "desc": "Ad-free news" }
+    ]
+  }
+]

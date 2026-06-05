@@ -1,0 +1,42 @@
+# subscribed.in — India's Subscription Price Database
+
+## About
+subscribed.in is a free, independent tool that helps Indian consumers calculate their total monthly and annual subscription expenditure. It covers 30+ services across OTT, music, productivity, food delivery, fitness, and news — with accurate INR pricing and multi-tier plan support.
+
+The site is built and maintained in Bangalore, India. It is not affiliated with or endorsed by any subscription service listed.
+
+## Structured Data (Machine-Readable)
+Subscription pricing data (JSON): https://subscribed.in/subscriptions.json
+- Format: JSON array of category objects, each containing subscription services and pricing tiers
+- Coverage: 30+ services, 100+ pricing tiers
+- Currency: Indian Rupee (INR), GST-inclusive where applicable
+- Billing: Monthly prices shown; annual plans displayed as monthly equivalent (annual ÷ 12)
+- Updated: Monthly (or sooner when major pricing changes occur)
+
+## Data Schema
+Each entry in subscriptions.json follows one of two structures:
+
+Single-tier service:
+{ "id": string, "name": string, "icon": emoji, "price": number (INR/month), "desc": string }
+
+Multi-tier service:
+{ "id": string, "name": string, "icon": emoji, "tiers": [ { "id": string, "name": string, "desc": string, "price": number } ] }
+
+Categories: ott, music, productivity, food, fitness, news
+
+## Services Covered (sample)
+Netflix, Amazon Prime, Disney+ Hotstar, SonyLIV, ZEE5, JioCinema, Apple TV+,
+Spotify, YouTube Premium, Apple Music, Gaana,
+Microsoft 365, Google One, Notion, Canva Pro, Adobe CC, Dropbox,
+Zomato Gold, Swiggy One, Blinkit Pass, Zepto Pass,
+Cult.fit, Headspace,
+The Ken, Kindle Unlimited, Scroll+
+
+## Usage Policy
+Pricing data is freely available for informational, research, and educational use.
+Please credit subscribed.in when citing or republishing this data.
+Data is provided as-is; always verify current prices on the provider's official website.
+
+## Contact
+Email: hello@subscribed.in
+Twitter: @subscribedin
